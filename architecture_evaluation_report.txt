@@ -1,0 +1,37 @@
+================================================================================
+MULTI-REGION DR ARCHITECTURE EVALUATION: ACTIVE-ACTIVE vs ACTIVE-PASSIVE
+================================================================================
+
+Metric                                   Active-Active   Active-Passive  Weight    
+--------------------------------------------------------------------------------
+RTO (Recovery Time Objective)            1.00            0.60            0.25      
+RPO (Recovery Point Objective)           1.00            0.50            0.20      
+Cost                                     0.50            1.00            0.15      
+Complexity                               0.60            1.00            0.10      
+Performance                              1.00            0.70            0.15      
+Scalability                              1.00            0.80            0.10      
+Data Consistency                         0.70            1.00            0.05      
+--------------------------------------------------------------------------------
+WEIGHTED SCORE                           0.87            0.74           
+
+RECOMMENDATION: Active-Active Architecture is recommended for payment systems
+
+================================================================================
+
+ACTIVE-ACTIVE ARCHITECTURE DETAILS:
+- Traffic routed to both regions simultaneously
+- Read/write operations in both regions
+- Automatic failover with near-zero RTO
+- Higher infrastructure costs
+- Requires conflict resolution mechanisms
+- Better user experience with lower latency
+
+ACTIVE-PASSIVE ARCHITECTURE DETAILS:
+- Only primary region handles traffic
+- Secondary region on standby (warm/cold)
+- Manual or semi-automatic failover
+- Lower infrastructure costs
+- Simpler implementation
+- Higher RTO/RPO compared to active-active
+
+================================================================================

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Region DR Architecture - Payment Systems</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .gradient-bg { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 40px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <nav class="gradient-bg text-white p-4 shadow-lg">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center gap-3">
+                <i class="fas fa-shield-alt text-3xl"></i>
+                <h1 class="text-2xl font-bold">Multi-Region DR Architecture</h1>
+            </div>
+            <div class="flex gap-4">
+                <span class="px-3 py-1 bg-white/20 rounded-full text-sm">
+                    <i class="fas fa-check-circle mr-1"></i> Payment Systems
+                </span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mx-auto px-4 py-8">
+        <section class="mb-8">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">
+                <i class="fas fa-tachometer-alt mr-2 text-purple-600"></i>
+                Architecture Overview
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover transition-all">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">RTO Target</p>
+                            <p class="text-3xl font-bold text-green-600">&lt; 5 min</p>
+                        </div>
+                        <div class="text-4xl text-green-500">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover transition-all">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">RPO Target</p>
+                            <p class="text-3xl font-bold text-blue-600">&lt; 1 min</p>
+                        </div>
+                        <div class="text-4xl text-blue-500">
+                            <i class="fas fa-database"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover transition-all">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">Compliance</p>
+                            <p class="text-3xl font-bold text-purple-600">100%</p>
+                        </div>
+                        <div class="text-4xl text-purple-500">
+                            <i class="fas fa-certificate"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-6 card-hover transition-all">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-gray-500 text-sm">DR Runbooks</p>
+                            <p class="text-3xl font-bold text-orange-600">12</p>
+                        </div>
+                        <div class="text-4xl text-orange-500">
+                            <i class="fas fa-book"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-chart-bar mr-2 text-indigo-600"></i>
+                    Architecture Evaluation
+                </h3>
+                <canvas id="architectureChart" height="200"></canvas>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-dollar-sign mr-2 text-green-600"></i>
+                    Cost Comparison (12 months)
+                </h3>
+                <canvas id="costChart" height="200"></canvas>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-chart-line mr-2 text-blue-600"></i>
+                    RTO/RPO Validation
+                </h3>
+                <canvas id="rtoRpoChart" height="200"></canvas>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-md p-6">
+                <h3 class="text-xl font-bold text-gray-800 mb-4">
+                    <i class="fas fa-clipboard-check mr-2 text-purple-600"></i>
+                    Compliance Status
+                </h3>
+                <canvas id="complianceChart" height="200"></canvas>
+            </div>
+        </div>
+
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">
+                <i class="fas fa-sitemap mr-2 text-purple-600"></i>
+                Architecture Components
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-gradient-to-r from-blue-500 to-purple-600 text-white rounded-xl shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-database mr-2"></i>
+                        Database Layer
+                    </h3>
+                    <ul class="space-y-2">
+                        <li><i class="fas fa-check-circle mr-2"></i> Aurora PostgreSQL Global Database</li>
+                        <li><i class="fas fa-check-circle mr-2"></i> DynamoDB Global Tables V2</li>
+                        <li><i class="fas fa-clock mr-2"></i> Replication Lag: &lt; 1 sec</li>
+                    </ul>
+                </div>
+                <div class="bg-gradient-to-r from-green-500 to-teal-600 text-white rounded-xl shadow-md p-6">
+                    <h3 class="text-xl font-bold mb-4">
+                        <i class="fas fa-bolt mr-2"></i>
+                        Cache & Messaging
+                    </h3>
+                    <ul class="space-y-2">
+                        <li><i class="fas fa-check-circle mr-2"></i> ElastiCache Global Datastore</li>
+                        <li><i class="fas fa-check-circle mr-2"></i> MSK Cluster Linking</li>
+                        <li><i class="fas fa-clock mr-2"></i> Low Latency Processing</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6">
+                <i class="fas fa-shield-alt mr-2 text-red-600"></i>
+                Compliance Frameworks
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="bg-white rounded-xl shadow-md p-4 text-center card-hover transition-all">
+                    <div class="text-4xl mb-2 text-yellow-500"><i class="fas fa-university"></i></div>
+                    <h4 class="font-bold">RBI</h4>
+                    <p class="text-sm text-gray-600">5 Requirements</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-4 text-center card-hover transition-all">
+                    <div class="text-4xl mb-2 text-blue-500"><i class="fas fa-credit-card"></i></div>
+                    <h4 class="font-bold">PCI-DSS v4.0</h4>
+                    <p class="text-sm text-gray-600">12 Requirements</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-4 text-center card-hover transition-all">
+                    <div class="text-4xl mb-2 text-purple-500"><i class="fas fa-mobile-alt"></i></div>
+                    <h4 class="font-bold">NPCI UPI</h4>
+                    <p class="text-sm text-gray-600">5 Requirements</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-md p-4 text-center card-hover transition-all">
+                    <div class="text-4xl mb-2 text-green-500"><i class="fas fa-map-marker-alt"></i></div>
+                    <h4 class="font-bold">Data Localisation</h4>
+                    <p class="text-sm text-gray-600">India Only</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-8 bg-white rounded-xl shadow-md p-6">
+            <h2 class="text-2xl font-bold text-gray-800 mb-4">
+                <i class="fas fa-book mr-2 text-orange-600"></i>
+                DR Runbooks
+            </h2>
+            <div id="runbooksList" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+        </section>
+    </div>
+
+    <script>
+        async function loadData() {
+            const [archRes, costRes, rtoRpoRes, complianceRes, runbooksRes] = await Promise.all([
+                fetch('/api/architecture'),
+                fetch('/api/cost'),
+                fetch('/api/rto_rpo'),
+                fetch('/api/compliance'),
+                fetch('/api/runbooks')
+            ]);
+
+            const architecture = await archRes.json();
+            const cost = await costRes.json();
+            const rtoRpo = await rtoRpoRes.json();
+            const compliance = await complianceRes.json();
+            const runbooks = await runbooksRes.json();
+
+            renderArchitectureChart(architecture);
+            renderCostChart(cost);
+            renderRtoRpoChart(rtoRpo);
+            renderComplianceChart(compliance);
+            renderRunbooks(runbooks);
+        }
+
+        function renderArchitectureChart(data) {
+            new Chart(document.getElementById('architectureChart'), {
+                type: 'bar',
+                data: {
+                    labels: ['Active-Active', 'Active-Passive'],
+                    datasets: [{
+                        label: 'Score',
+                        data: [data.active_active_score, data.active_passive_score],
+                        backgroundColor: ['#10b981', '#3b82f6'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        function renderCostChart(data) {
+            new Chart(document.getElementById('costChart'), {
+                type: 'doughnut',
+                data: {
+                    labels: ['Active-Active', 'Active-Passive'],
+                    datasets: [{
+                        data: [data.active_active.total, data.active_passive.total],
+                        backgroundColor: ['#f59e0b', '#10b981']
+                    }]
+                },
+                options: { responsive: true }
+            });
+        }
+
+        function renderRtoRpoChart(data) {
+            const labels = data.results.map(r => r.metric_name);
+            const targets = data.results.map(r => r.target_value);
+            const actuals = data.results.map(r => r.actual_value);
+
+            new Chart(document.getElementById('rtoRpoChart'), {
+                type: 'bar',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        { label: 'Target', data: targets, backgroundColor: '#94a3b8' },
+                        { label: 'Actual', data: actuals, backgroundColor: '#10b981' }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    indexAxis: 'y'
+                }
+            });
+        }
+
+        function renderComplianceChart(data) {
+            new Chart(document.getElementById('complianceChart'), {
+                type: 'pie',
+                data: {
+                    labels: ['Implemented', 'Pending'],
+                    datasets: [{
+                        data: [data.implemented, data.total - data.implemented],
+                        backgroundColor: ['#10b981', '#e5e7eb']
+                    }]
+                },
+                options: { responsive: true }
+            });
+        }
+
+        function renderRunbooks(data) {
+            const container = document.getElementById('runbooksList');
+            container.innerHTML = data.runbooks.map(rb => `
+                <div class="border rounded-lg p-4 bg-gray-50">
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="text-sm font-bold text-purple-600">${rb.id}</span>
+                        <span class="text-xs px-2 py-1 rounded ${rb.priority === 1 ? 'bg-red-100 text-red-800' : 'bg-yellow-100 text-yellow-800'}">
+                            P${rb.priority}
+                        </span>
+                    </div>
+                    <h4 class="font-semibold text-gray-800">${rb.name}</h4>
+                    <p class="text-sm text-gray-600">${rb.type}</p>
+                    <p class="text-xs text-gray-500 mt-2">${rb.steps.length} steps</p>
+                </div>
+            `).join('');
+        }
+
+        loadData();
+    </script>
+</body>
+</html>
